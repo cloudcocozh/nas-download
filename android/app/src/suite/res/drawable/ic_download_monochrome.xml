@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- The launcher supplies all colors. Leave a clear gutter between the
+         download badge and the four-bay chassis, including at small sizes. -->
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M27,44 Q27,39 32,36 L38,33 Q40,32 44,32 L71,33 Q80,33 80,42 V55
+            C77,53 74,52 70,52 L70,44 Q70,38 64,38 H35 Q30,38 30,44 V64
+            Q30,69 35,69 H55 L56,73 H35 Q27,73 27,65 Z"/>
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M33,44 Q33,41 36,41 H37.3 Q40.3,41 40.3,44 V63 Q40.3,66 37.3,66 H36 Q33,66 33,63 Z
+            M35,46 a1.6,1.6 0,1 0,3.2,0 a1.6,1.6 0,1 0,-3.2,0
+            M42.3,44 Q42.3,41 45.3,41 H46.6 Q49.6,41 49.6,44 V63 Q49.6,66 46.6,66 H45.3 Q42.3,66 42.3,63 Z
+            M44.3,46 a1.6,1.6 0,1 0,3.2,0 a1.6,1.6 0,1 0,-3.2,0
+            M51.6,44 Q51.6,41 54.6,41 H55.9 Q58.9,41 58.9,44 V56 Q55,60 55,66 Q51.6,66 51.6,63 Z
+            M53.6,46 a1.6,1.6 0,1 0,3.2,0 a1.6,1.6 0,1 0,-3.2,0
+            M60.9,44 Q60.9,41 63.9,41 H64.7 Q67.7,41 67.7,44 V52 Q64.5,52 60.9,54 Z
+            M62.7,46 a1.6,1.6 0,1 0,3.2,0 a1.6,1.6 0,1 0,-3.2,0"/>
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M58,67 a12,12 0,1 0,24,0 a12,12 0,1 0,-24,0
+            M67.7,60 Q67.7,59 68.7,59 H71.3 Q72.3,59 72.3,60 V66 H76 Q77.5,66 76.5,67.3
+            L71,74 Q70,75.2 69,74 L63.5,67.3 Q62.5,66 64,66 H67.7 Z"/>
+</vector>

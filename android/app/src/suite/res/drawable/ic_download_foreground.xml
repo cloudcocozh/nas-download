@@ -1,0 +1,6 @@
+<!-- The approved body and download badge sit slightly low in the square. Center both
+     within the adaptive mask, keeping the badge and case inside the safe circle. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_suite"
+    android:insetLeft="23.8%" android:insetRight="23.2%"
+    android:insetTop="22%" android:insetBottom="25%" />

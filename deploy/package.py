@@ -13,7 +13,7 @@ output=root.parent/'outputs';output.mkdir(exist_ok=True)
 installer=root/'android/app/src/main/assets/installer.tar.gz';installer.parent.mkdir(parents=True,exist_ok=True)
 assert b'\r' not in (root/'install.sh').read_bytes(), 'Linux installer must use LF line endings'
 excluded={'.gradle','build','out','__pycache__','evidence','data','engine-config','installer-backups','downloads','.git','avd','ssh-venv','ssh-evidence','source-snapshot-121','.pytest_cache'}
-source_extensions={'.py','.js','.cjs','.html','.css','.java','.xml','.gradle','.properties','.ps1','.sh','.md','.txt','.yaml','.yml','.json'}
+source_extensions={'.py','.js','.cjs','.html','.css','.java','.xml','.gradle','.properties','.ps1','.sh','.md','.txt','.yaml','.yml','.json','.jpg','.webp','.png'}
 secret_extensions={'.jks','.keystore','.pem','.key','.p12','.pfx','.sqlite','.sqlite3','.db'}
 def clean_source(path):
     relative=path.relative_to(root)
@@ -44,7 +44,9 @@ source_folders=('server','web','deploy','android','tests')
 source_files=set(members)
 for folder in source_folders:
     source_files.update(p for p in (root/folder).rglob('*') if clean_source(p))
-with zipfile.ZipFile(output/'Nas-Download-Standalone-1.3.0-source.zip','w',zipfile.ZIP_DEFLATED) as archive:
+import re
+app_version=re.search(r"versionName '(\d+\.\d+\.\d+)'",(root/'android/app/build.gradle').read_text('utf-8'))[1]
+with zipfile.ZipFile(output/f'Nas-Download-Standalone-{app_version}-source.zip','w',zipfile.ZIP_DEFLATED) as archive:
     for path in sorted(source_files):
         if clean_source(path): archive.write(path,arcname='nas-download/'+path.relative_to(root).as_posix())
 print('Clean installer and source archives created')

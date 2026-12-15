@@ -25,3 +25,7 @@ Python cryptography is pinned to 50.0.0. Licenses for the relevant wheels in the
 ## Redistributing the project
 
 Retain this project's MIT license, third-party licenses and notices, and the instructions for obtaining corresponding source materials. The complete distribution package includes information about these materials. If you share only the APK, also provide this Release page; do not describe third-party components as MIT-licensed.
+
+## Android 3.1
+
+Bouncy Castle bcprov-jdk18on 1.80 and xterm.js with the Fit addon are bundled with the mobile client. See [license notices](android/app/src/suite/assets/licenses/). The unmodified standalone installer and corresponding third-party sources are available in [v1.3.0-beta.1](https://github.com/cloudcocozh/nas-download/releases/tag/v1.3.0-beta.1).

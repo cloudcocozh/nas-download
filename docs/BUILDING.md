@@ -2,7 +2,7 @@
 
 **简体中文** | [English](BUILDING_EN.md)
 
-普通用户直接使用 [Release 安装包](https://github.com/cloudcocozh/nas-download/releases/tag/v1.3.0-beta.1)。本页面向开发者。
+普通用户直接使用 [Release 安装包](https://github.com/cloudcocozh/nas-download/releases/latest)。本页面向开发者。
 
 ## 结构
 

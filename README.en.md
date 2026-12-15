@@ -4,23 +4,17 @@
 
 **Let your NAS handle downloads. Manage them from your phone or browser.** The default installation runs in one container with qBittorrent built in, so you do not need to install, sign in to, or configure qBittorrent separately.
 
-Current public release: **1.3.0 beta**. Requires a Linux x86_64 NAS; the Android app requires **Android 8.0 or later**. ARM is not supported yet.
+**Android [3.1.5](https://github.com/cloudcocozh/nas-download/releases/tag/v3.1.5)** · Android 8+. The bundled standalone server remains **1.3.0** for x86_64 Linux. The app UI is in Chinese.
 
-These English documents describe the existing release. **The app interface is currently in Chinese**; the guides include the actual Chinese button labels alongside English explanations.
+## Install or upgrade
 
-## Download and get started
+1. [Download the signed APK](https://github.com/cloudcocozh/nas-download/releases/download/v3.1.5/Nas-Download-Standalone-3.1.5.apk). Install over the original public app. No server reinstall is required.
+2. Select **连接已有 NAS** for an existing standalone server, or **自动安装** to install it on your own NAS. See the [quick start](docs/QUICK_START_EN.md) and [full manual](docs/USER_MANUAL_EN.md).
+3. Swipe the home card to see your downloaders. Tap the dots to switch pages. Pull down to refresh. The app shows actual configured sites and downloaders.
 
-**[Open the download page: v1.3.0-beta.1](https://github.com/cloudcocozh/nas-download/releases/tag/v1.3.0-beta.1)**
+**高级连接 · 移动服务** is an optional separate mode for existing compatible HTTPS mobile gateways. It exposes the PT, batch, four-downloader, and retention interfaces. These require the matching services. The built-in standalone server does not implement that protocol. SSH uses your own connection profile.
 
-| What you want to do | What to download |
-|---|---|
-| Get everything in one download | **Nas-Download-1.3.0-share.zip**. Extract it and open `先看这里.html`. This original bundle includes Chinese guides; download the updated bilingual manuals below for English. |
-| Install on your NAS from an Android phone | **Nas-Download-Standalone-1.3.0.apk** |
-| Install from a NAS terminal as an administrator | **Nas-Download-Standalone-1.3.0-install.tar.gz** |
-| Read the instructions first | [Quick start](docs/QUICK_START_EN.md) / [Full user manual](docs/USER_MANUAL_EN.md) |
-| Read offline in Chinese or English | **Nas-Download-1.3.0-manuals.zip**; extract it and open `START_HERE.html` |
-
-The green **Code → Download ZIP** button downloads source code, not the Android installer. For ready-to-use downloads, use the release page above.
+[Server installer, third-party sources and bilingual manuals](https://github.com/cloudcocozh/nas-download/releases/tag/v1.3.0-beta.1) · [Android release notes](docs/ANDROID.md)
 
 ## What it does
 

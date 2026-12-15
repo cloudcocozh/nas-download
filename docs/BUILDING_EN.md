@@ -2,7 +2,7 @@
 
 [中文](BUILDING.md) | [English](BUILDING_EN.md)
 
-Regular users should use the [Release installation package](https://github.com/cloudcocozh/nas-download/releases/tag/v1.3.0-beta.1). This page is for developers.
+Regular users should use the [Release installation package](https://github.com/cloudcocozh/nas-download/releases/latest). This page is for developers.
 
 ## Structure
 

@@ -1,0 +1,34 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+  <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <application android:label="@string/app_name" android:theme="@style/AppTheme" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/data_extraction_rules" android:usesCleartextTraffic="true" android:supportsRtl="true">
+    <activity android:name="com.cloudcoco.mteam.SuiteActivity" android:exported="false" android:configChanges="uiMode">
+   </activity>
+    <activity android:name="com.cloudcoco.mteam.PtActivity" android:exported="false" />
+    <activity android:name="com.cloudcoco.mteam.MteamControlActivity" android:exported="false" />
+    <activity android:name="com.cloudcoco.mteam.SettingsActivity" android:exported="false" android:configChanges="uiMode" />
+    <activity android:name="com.cloudcoco.mteam.SiteActivity" android:exported="false" />
+    <activity android:name="com.cloudcoco.mteam.NasBrowserActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+    <activity android:name="com.cloudcoco.mteam.MainActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|uiMode" />
+    <activity android:name="com.nastool.mobile.MainActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden|uiMode" android:theme="@style/nas_AppTheme" android:windowSoftInputMode="adjustResize" />
+    <activity android:name="com.cloudcoco.nasssh.MainActivity" android:exported="false" android:theme="@android:style/Theme.Material.NoActionBar" android:configChanges="orientation|screenSize|keyboardHidden|uiMode" android:windowSoftInputMode="adjustResize" />
+    <service android:name="com.cloudcoco.nasssh.SshService" android:exported="false" android:stopWithTask="false" android:foregroundServiceType="specialUse">
+      <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-started interactive SSH terminal session kept connected while switching apps or built-in modules; stopped by explicit disconnect." />
+    </service>
+    <service android:name="com.cloudcoco.mteam.NotificationJobService" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" />
+    <activity android:name="com.nasdownload.app.MainActivity" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

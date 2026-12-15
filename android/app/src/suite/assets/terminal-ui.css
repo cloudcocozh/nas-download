@@ -1,0 +1,40 @@
+/* Compact suite chrome; terminal content remains the primary surface. */
+:root{--suite-surface:#fff;--suite-surface2:#edf3f9;--suite-danger:#a83342;--suite-success:#217651;--suite-radius:12px;--suite-gap:12px;--suite-on-accent:#fff;--control-radius:8px}
+body{padding:0 16px;background:var(--bg);color:var(--text)}
+button{touch-action:manipulation;box-shadow:none}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{height:48px;padding:2px 0;flex-shrink:0}.brand{gap:0}.brand strong{font-size:22px;line-height:28px;letter-spacing:0}.brand small,.logo{display:none}
+.icon{width:44px;height:44px;font-size:21px;color:var(--muted);background:transparent;border:0;border-radius:var(--control-radius);display:grid;place-items:center}.icon svg{width:21px;height:21px}
+.connection{padding:0 0 8px}.connection>div:first-child{height:28px;gap:6px;min-width:0}.connection b{font-size:12px;font-weight:600;max-width:35%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:6px;height:6px;margin:0 2px 0 0;background:var(--muted);box-shadow:none;flex-shrink:0}
+.identity{font:11px/18px monospace;color:var(--muted);margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.identity[hidden]{display:none}
+.badge{margin-left:auto;background:transparent;color:var(--muted);border:0;padding:0;font-size:11px;white-space:nowrap;flex-shrink:0}
+#error{color:var(--suite-danger);font-size:11px;line-height:16px;margin-top:4px}
+main{background:var(--suite-surface);border:1px solid var(--border);border-radius:var(--suite-radius);box-shadow:none;min-height:80px}
+.terminalbar{height:44px;padding:0 10px;color:var(--muted);border-color:var(--border);background:transparent;gap:8px}
+.textbutton{height:44px;min-width:44px;padding:0 4px;color:var(--muted);font-size:11px;white-space:nowrap}
+#terminal{padding:8px 10px 2px}
+.resultbar{height:44px;min-height:44px;padding:0 10px;color:var(--muted);border-color:var(--border);background:transparent;gap:8px}.resultbar>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.controls{padding:8px 0 4px}
+.automatic{margin:0;gap:4px;justify-content:flex-start}.automatic>span{font-size:11px;gap:0;color:var(--muted)}.automatic svg{display:none}
+/* The switch has a 44px hit area around its small 30x18px track. */
+.switch,.switch.on{position:relative;width:44px;height:44px;padding:0;background:transparent;flex-shrink:0}
+.switch:before{content:"";position:absolute;left:7px;top:13px;width:30px;height:18px;border-radius:10px;background:var(--border)}
+.switch.on:before{background:var(--accent)}.switch i{position:absolute;left:9px;top:15px;width:14px;height:14px;background:var(--suite-surface)}.switch.on i{transform:translateX(12px)}
+.composer{height:auto;min-height:48px;gap:2px;padding:1px 2px 1px 10px;background:var(--suite-surface2);border:1px solid var(--border);border-radius:var(--suite-radius)}
+.prompt{font-size:20px;margin:0 5px 0 0}textarea{color:var(--text);caret-color:var(--accent);font-size:13px;line-height:22px;padding:3px 0}textarea::placeholder{color:var(--muted)}
+.paste{width:44px;height:44px;padding:0;flex-shrink:0;color:var(--muted)}
+.run{position:relative;isolation:isolate;width:44px;height:44px;flex-shrink:0;background:transparent;color:var(--suite-on-accent);font-size:23px;border-radius:var(--control-radius)}
+.run:before{content:"";position:absolute;inset:4px;z-index:-1;background:var(--accent);border-radius:var(--control-radius)}
+.keyboard{margin-top:4px;gap:4px;height:44px}.keyboard button,.keyboard button.confirm{height:44px;min-width:44px;padding:0 8px;font:11px monospace;color:var(--muted);border:0;background:transparent;border-radius:var(--control-radius)}
+.keyboard button.confirm{font-family:inherit;color:var(--accent);font-weight:500;padding:0 8px}
+.xterm .xterm-viewport{scrollbar-color:var(--border) transparent}
+body[data-suite-style="poster"]{--suite-radius:16px;--control-radius:12px}
+body[data-suite-style="poster"] .brand strong{font-family:Georgia,"Noto Serif CJK SC",serif}
+body[data-suite-style="compact"]{--suite-radius:8px;--control-radius:8px}
+body[data-suite-style="compact"] .brand strong{font-size:20px}
+@media(max-width:360px){body{padding:0 12px}.keyboard{gap:0}.keyboard button,.keyboard button.confirm{padding:0 6px}.connection b{max-width:32%}}
+@media(max-height:500px){header{height:44px}.connection{padding-bottom:4px}.controls{padding-top:4px}}
+
+/* Compact 2.2 presentation; all terminal actions stay available. */
+body{padding:0 12px;background:linear-gradient(135deg,var(--suite-surface2),var(--bg) 48%,var(--suite-surface))}header{height:44px}.brand strong,body[data-suite-style="compact"] .brand strong{font-size:14px}.icon,.icon svg{font-size:17px}.icon svg{width:17px;height:17px}

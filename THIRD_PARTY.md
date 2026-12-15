@@ -25,3 +25,7 @@ Python cryptography 固定为 50.0.0；Python 镜像内相关 wheel 的许可保
 ## 重新分享时
 
 保留本项目 MIT 许可、第三方许可与通知，以及对应源码材料的取得说明。完整分享包附有这些材料的说明；只转发裸 APK 时也应一并提供本 Release 页面，不把第三方组件说成 MIT。
+
+## Android 3.1
+
+Bouncy Castle bcprov-jdk18on 1.80 and xterm.js with the Fit addon are bundled with the mobile client. See [license notices](android/app/src/suite/assets/licenses/). The unmodified standalone installer and corresponding third-party sources are available in [v1.3.0-beta.1](https://github.com/cloudcocozh/nas-download/releases/tag/v1.3.0-beta.1).

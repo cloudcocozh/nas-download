@@ -1,0 +1,22 @@
+package com.nastool.mobile;
+import android.app.Activity;import android.graphics.Rect;import android.os.*;import android.view.*;import android.widget.ImageView;import java.util.*;import org.json.*;
+
+/** Lazy metadata for exact resources already in search results; two reads in flight. */
+final class SearchPreviews2510 {
+ interface Callback {void ready(JSONObject data,String error);}
+ private final View root;private final NastoolRepository repository;private final ImageLoader images;
+ private final Handler main=new Handler(Looper.getMainLooper());private boolean closed;private int active;
+ private final Map<String,JSONObject> cache=new LinkedHashMap<>();private final Map<String,List<Callback>> waiting=new HashMap<>();private final ArrayDeque<String> queue=new ArrayDeque<>();
+ private final WeakHashMap<ImageView,Target> targets=new WeakHashMap<>();
+ private static final class Target {final JSONObject item;final Runnable update;boolean requested;Target(JSONObject j,Runnable r){item=j;update=r;}}
+ private final ViewTreeObserver.OnPreDrawListener drawing=()->{schedule();return true;};
+ SearchPreviews2510(Activity activity,NastoolRepository repo,ImageLoader loader){root=activity.getWindow().getDecorView();repository=repo;images=loader;root.getViewTreeObserver().addOnPreDrawListener(drawing);}
+ static String id(JSONObject item){try{android.net.Uri u=android.net.Uri.parse(item.optString("page_url",item.optString("pageurl")));String id=u.getQueryParameter("id");return "https".equals(u.getScheme())&&"hdfans.org".equals(u.getEncodedAuthority())&&"/details.php".equals(u.getPath())&&u.getFragment()==null&&id!=null&&id.matches("[0-9]{1,20}")?id:"";}catch(Exception e){return "";}}
+ static void merge(JSONObject target,JSONObject source){if(source==null)return;for(String key:new String[]{"poster","description","images","category_label","content_type"}){Object value=source.opt(key);if(value==null||value==JSONObject.NULL||"".equals(value)||("content_type".equals(key)&&"unknown".equals(value)))continue;try{target.put(key,value);}catch(Exception ignored){}}}
+ void enrich(JSONArray rows){for(int i=0;i<rows.length();i++){JSONObject item=rows.optJSONObject(i);if(item!=null)merge(item,cache.get(id(item)));}}
+ void bind(JSONObject item,ImageView image,Runnable update){if(id(item).isEmpty())return;targets.put(image,new Target(item,update));root.postInvalidateOnAnimation();main.post(this::schedule);}
+ private void schedule(){if(closed)return;for(Map.Entry<ImageView,Target> e:new ArrayList<>(targets.entrySet())){ImageView v=e.getKey();Target t=e.getValue();if(t.requested||!v.isAttachedToWindow()||!v.isShown()||!v.hasWindowFocus()||!v.getGlobalVisibleRect(new Rect()))continue;if(active+queue.size()>=2&&!cache.containsKey(id(t.item)))break;t.requested=true;get(t.item,(data,error)->{if(closed||targets.get(v)!=t)return;if(data!=null){merge(t.item,data);String url=t.item.optString("poster");if(!url.isEmpty())images.load(url,v);else{v.setImageResource(android.R.drawable.ic_menu_gallery);v.setContentDescription("站点未提供封面");}t.update.run();}else{v.setImageResource(android.R.drawable.ic_popup_sync);v.setContentDescription("封面暂不可用，点按重试");v.setOnClickListener(x->{t.requested=false;v.setClickable(false);main.post(this::schedule);});}main.post(this::schedule);});}}
+ void get(JSONObject item,Callback callback){String id=id(item);if(closed)return;if(id.isEmpty()){callback.ready(null,"暂无可读取的站点详情");return;}JSONObject cached=cache.get(id);if(cached!=null){callback.ready(cached,"");return;}List<Callback> list=waiting.get(id);if(list!=null){list.add(callback);return;}list=new ArrayList<>();list.add(callback);waiting.put(id,list);queue.add(id);pump();}
+ private void pump(){if(closed)return;while(active<2&&!queue.isEmpty()){String id=queue.remove();active++;repository.searchResourceDetail(id,result->{active--;if(closed)return;JSONObject data=null;String error=result.message;try{if(result.ok)data=new JSONObject(result.body).optJSONObject("item");}catch(Exception ignored){}if(data!=null){if(cache.size()>=256)cache.remove(cache.keySet().iterator().next());cache.put(id,data);}List<Callback> callbacks=waiting.remove(id);if(callbacks!=null)for(Callback callback:callbacks)callback.ready(data,data==null?(error.isEmpty()?"详情暂不可用，请重试":error):"");pump();main.post(this::schedule);});}}
+ void close(){closed=true;main.removeCallbacksAndMessages(null);if(root.getViewTreeObserver().isAlive())root.getViewTreeObserver().removeOnPreDrawListener(drawing);targets.clear();waiting.clear();queue.clear();cache.clear();}
+}
